@@ -1,0 +1,35 @@
+{
+  "model_version": "v0.2",
+  "model_file": "engine/model_v0.2.joblib",
+  "dataset_version": "v0.2",
+  "training_date": "2026-09-19",
+  "trained_on": "data/reports.csv only (never test_set.csv)",
+  "data_fingerprint": "4397cf4c5a3efcab",
+  "settings_fingerprint": "4e82224b6cfc014f",
+  "settings": {
+    "algorithm": "LogisticRegression",
+    "word_ngram_range": [
+      1,
+      2
+    ],
+    "sublinear_tf": true,
+    "stop_words": "none",
+    "char_ngrams": null,
+    "C": 10,
+    "class_weight": "balanced"
+  },
+  "test_metrics": {
+    "data": "data/test_set.csv",
+    "reports": 50,
+    "HIGH_in_set": 13,
+    "HIGH_caught": 6,
+    "HIGH_missed": 7,
+    "false_HIGH_alarms": 11,
+    "recall_HIGH": 0.46153846153846156,
+    "precision_HIGH": 0.35294117647058826,
+    "f1_HIGH": 0.4000000000000001,
+    "hard_no_keyword_HIGH_caught": "3 of 3",
+    "time_per_report_ms": 0.061
+  },
+  "note": "Model confidence is not the probability of injury. Synthetic data, not real OIL incidents."
+}

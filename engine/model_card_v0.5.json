@@ -1,0 +1,93 @@
+{
+  "model_version": "v0.5",
+  "model_file": "engine/model_v0.5.joblib",
+  "dataset_version": "v0.2",
+  "training_date": "2026-09-20",
+  "status": "decision recorded before the test set was used (commit d7db913); tested once on data/test_set.csv",
+  "decision_recorded_before_test": true,
+  "decision": "Production model for Task 4 = sentence embeddings (all-MiniLM-L6-v2) + logistic regression, class_weight balanced, C = 0.1. We use v0.5 in Task 4 whatever it scores on the test set. Rule features are never used as model inputs; the rules stay a separate, fixed 'can only raise' layer in Task 4.",
+  "reason": "Best non-leaky candidate in 5-fold stratified CV on reports.csv (HIGH F2 0.605 vs 0.435 for the best TF-IDF). The embeddings + rule features hybrid (CV F2 0.842, v0.4) is rejected because the rules were written from the same training reports, so its CV score is optimistic; on the test set v0.4 caught 4 of 13 HIGH.",
+  "cv_evidence": {
+    "method": "5-fold stratified CV on reports.csv only, pick = HIGH F2 (beta=2)",
+    "embeddings_C0.1": {
+      "F2_HIGH": 0.6046511627906976,
+      "recall_HIGH": 0.65,
+      "precision_HIGH": 0.4727272727272727,
+      "HIGH_missed": 14,
+      "false_HIGH_alarms": 29,
+      "F2_HIGH_mean_of_5_shuffles": 0.5396521302252466
+    },
+    "embeddings_C1": {
+      "F2_HIGH": 0.5263157894736842,
+      "recall_HIGH": 0.55,
+      "precision_HIGH": 0.4489795918367347,
+      "HIGH_missed": 18,
+      "false_HIGH_alarms": 27,
+      "F2_HIGH_mean_of_5_shuffles": 0.5063675973104946
+    },
+    "embeddings_C10": {
+      "F2_HIGH": 0.4,
+      "recall_HIGH": 0.4,
+      "precision_HIGH": 0.4,
+      "HIGH_missed": 24,
+      "false_HIGH_alarms": 24,
+      "F2_HIGH_mean_of_5_shuffles": 0.42852524412043885
+    },
+    "best_tfidf": {
+      "settings": {
+        "algorithm": "LogisticRegression",
+        "features": "tfidf",
+        "embedding_model": null,
+        "word_ngram_range": [
+          1,
+          2
+        ],
+        "sublinear_tf": true,
+        "stop_words": "none",
+        "char_ngrams": [
+          3,
+          5
+        ],
+        "C": 0.1,
+        "class_weight": "balanced"
+      },
+      "F2_HIGH": 0.43478260869565216
+    },
+    "excluded_hybrid_v0.4_F2": 0.8418367346938775
+  },
+  "trained_on": "data/reports.csv only (never test_set.csv)",
+  "data_fingerprint": "4397cf4c5a3efcab",
+  "settings_fingerprint": "0aeb8c1338b301f8",
+  "settings": {
+    "algorithm": "LogisticRegression",
+    "features": "embeddings",
+    "embedding_model": "all-MiniLM-L6-v2",
+    "word_ngram_range": [
+      1,
+      2
+    ],
+    "sublinear_tf": true,
+    "stop_words": "none",
+    "char_ngrams": null,
+    "C": 0.1,
+    "class_weight": "balanced"
+  },
+  "test_metrics": {
+    "data": "data/test_set.csv",
+    "reports": 50,
+    "HIGH_in_set": 13,
+    "HIGH_caught": 5,
+    "HIGH_missed": 8,
+    "false_HIGH_alarms": 12,
+    "recall_HIGH": 0.38461538461538464,
+    "precision_HIGH": 0.29411764705882354,
+    "f1_HIGH": 0.33333333333333337,
+    "hard_no_keyword_HIGH_caught": "3 of 3",
+    "time_per_report_ms": 9.545
+  },
+  "note": "Model confidence is not the probability of injury. Synthetic data, not real OIL incidents.",
+  "roadmap": [
+    "v0.6 (roadmap): better-calibrated probabilities. v0.5's probabilities are compressed (top probability 0.256-0.281 for 90% of reports), so t_conf almost never fires and a raw 'confidence' would mislead. Options: calibrate the embeddings model, or C = 1 with calibration. Needs its own cross-validation, model card and a new test-set run. Until then result cards show a relative risk score, not a probability."
+  ],
+  "result_card_note": "Cards show a relative risk score (percentile against past reports), never the raw probability as 'confidence'."
+}

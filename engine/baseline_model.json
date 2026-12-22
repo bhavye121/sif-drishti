@@ -1,0 +1,24 @@
+{
+  "model": "Embeddings + LR",
+  "version": "v0.5",
+  "test_set": {
+    "HIGH_in_set": 13,
+    "HIGH_caught": 5,
+    "HIGH_missed": 8,
+    "false_HIGH_alarms": 12,
+    "recall_HIGH": 0.38461538461538464,
+    "precision_HIGH": 0.29411764705882354,
+    "f1_HIGH": 0.33333333333333337
+  },
+  "hard_no_keyword_test_only": {
+    "HIGH_in_set": 3,
+    "HIGH_caught": 3,
+    "HIGH_missed": 0,
+    "false_HIGH_alarms": 0,
+    "recall_HIGH": 1.0,
+    "precision_HIGH": 1.0,
+    "f1_HIGH": 1.0
+  },
+  "time_per_report_ms": 9.545,
+  "note": "Model confidence is not the probability of injury."
+}

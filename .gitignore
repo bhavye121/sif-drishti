@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+*.db
+data/feedback.csv
+*.sqlite
+.env
+*.pkl
+.ipynb_checkpoints/
+models/
+ui_preview/

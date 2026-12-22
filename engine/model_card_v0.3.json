@@ -1,0 +1,44 @@
+{
+  "model_version": "v0.3",
+  "model_file": "engine/model_v0.3.joblib",
+  "dataset_version": "v0.2",
+  "training_date": "2026-09-19",
+  "trained_on": "data/reports.csv only (never test_set.csv)",
+  "data_fingerprint": "4397cf4c5a3efcab",
+  "settings_fingerprint": "095d737cb64070ca",
+  "settings": {
+    "algorithm": "LogisticRegression",
+    "word_ngram_range": [
+      1,
+      2
+    ],
+    "sublinear_tf": true,
+    "stop_words": "none",
+    "char_ngrams": [
+      3,
+      5
+    ],
+    "C": 0.1,
+    "class_weight": "balanced"
+  },
+  "test_metrics": {
+    "data": "data/test_set.csv",
+    "reports": 50,
+    "HIGH_in_set": 13,
+    "HIGH_caught": 4,
+    "HIGH_missed": 9,
+    "false_HIGH_alarms": 10,
+    "recall_HIGH": 0.3076923076923077,
+    "precision_HIGH": 0.2857142857142857,
+    "f1_HIGH": 0.29629629629629634,
+    "hard_no_keyword_HIGH_caught": "3 of 3",
+    "time_per_report_ms": 0.213
+  },
+  "note": "Model confidence is not the probability of injury. Synthetic data, not real OIL incidents.",
+  "selected_by": {
+    "method": "5-fold stratified CV on reports.csv only, pick = HIGH F2 (beta=2)",
+    "cv_HIGH_F2": 0.43478260869565216,
+    "cv_recall_HIGH": 0.45,
+    "cv_data_fingerprint": "4397cf4c5a3efcab"
+  }
+}

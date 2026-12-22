@@ -1,0 +1,11 @@
+# Exact versions, so every laptop and the demo laptop behave identically.
+# These are the versions we built and tested on. Do not change them without telling the team.
+# Install with:  pip install -r requirements.txt
+pandas==3.0.6
+numpy==2.5.3
+scikit-learn==1.9.1
+joblib==1.6.0
+# streamlit must be 1.50 or newer: the app uses width="stretch", which older versions reject.
+streamlit==1.64.0
+sentence-transformers==6.1.0
+torch==2.14.0

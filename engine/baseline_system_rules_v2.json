@@ -1,0 +1,174 @@
+{
+  "system": "model v0.5 + rules v2 + thresholds",
+  "rules_version": "v2",
+  "status": "POST-TEST re-run, after rules v2 bug fixes (post-test). The official result is engine/baseline_system.json (rules v1). The negation bug was found by inspecting a test-set miss (SR-0166), so this is not an untouched estimate.",
+  "thresholds": {
+    "t_high": 0.43,
+    "t_conf": 0.24
+  },
+  "test_set": {
+    "HIGH_in_set": 13,
+    "HIGH_caught": 10,
+    "HIGH_missed": 3,
+    "false_HIGH_alarms": 12,
+    "recall_HIGH": 0.7692307692307693,
+    "precision_HIGH": 0.45454545454545453,
+    "f1_HIGH": 0.5714285714285714
+  },
+  "hard_no_keyword_test_only": {
+    "HIGH_in_set": 3,
+    "HIGH_caught": 3,
+    "HIGH_missed": 0,
+    "false_HIGH_alarms": 0,
+    "recall_HIGH": 1.0,
+    "precision_HIGH": 1.0,
+    "f1_HIGH": 1.0
+  },
+  "workload": {
+    "reports": 50,
+    "sent_to_human": 37,
+    "of_which_HIGH": 22,
+    "of_which_MEDIUM": 11,
+    "of_which_REVIEW_REQUIRED": 4,
+    "not_flagged_LOW": 13,
+    "real_HIGH_total": 13,
+    "real_HIGH_labelled_HIGH_by_system": 10,
+    "real_HIGH_reaching_a_human_at_any_level": 13,
+    "real_HIGH_missed_completely_called_LOW": 0,
+    "raised_by_rules": 5,
+    "real_HIGH_reports": [
+      {
+        "report_id": "SR-0012",
+        "case_type": "standard",
+        "model_level": "HIGH",
+        "final_level": "HIGH",
+        "raised_by_rules": false,
+        "rules_fired": [
+          "R-ENERGY-HEIGHT"
+        ]
+      },
+      {
+        "report_id": "SR-0017",
+        "case_type": "standard",
+        "model_level": "REVIEW REQUIRED",
+        "final_level": "HIGH",
+        "raised_by_rules": true,
+        "rules_fired": [
+          "R-ENERGY-EXCAVATION",
+          "R-CTRL-NO-SHORING"
+        ]
+      },
+      {
+        "report_id": "SR-0027",
+        "case_type": "hard_no_keyword",
+        "model_level": "HIGH",
+        "final_level": "HIGH",
+        "raised_by_rules": false,
+        "rules_fired": []
+      },
+      {
+        "report_id": "SR-0065",
+        "case_type": "standard",
+        "model_level": "LOW",
+        "final_level": "HIGH",
+        "raised_by_rules": true,
+        "rules_fired": [
+          "R-ENERGY-FIRE",
+          "R-ENERGY-TOXIC",
+          "R-CTRL-NO-GAS-TEST",
+          "R-CTRL-NEGATED",
+          "R-CTRL-PRESENT"
+        ]
+      },
+      {
+        "report_id": "SR-0093",
+        "case_type": "hard_no_keyword",
+        "model_level": "HIGH",
+        "final_level": "HIGH",
+        "raised_by_rules": false,
+        "rules_fired": []
+      },
+      {
+        "report_id": "SR-0127",
+        "case_type": "hard_no_keyword",
+        "model_level": "HIGH",
+        "final_level": "HIGH",
+        "raised_by_rules": false,
+        "rules_fired": []
+      },
+      {
+        "report_id": "SR-0135",
+        "case_type": "standard",
+        "model_level": "MEDIUM",
+        "final_level": "MEDIUM",
+        "raised_by_rules": false,
+        "rules_fired": []
+      },
+      {
+        "report_id": "SR-0161",
+        "case_type": "standard",
+        "model_level": "MEDIUM",
+        "final_level": "MEDIUM",
+        "raised_by_rules": false,
+        "rules_fired": [
+          "R-ENERGY-TOXIC"
+        ]
+      },
+      {
+        "report_id": "SR-0166",
+        "case_type": "standard",
+        "model_level": "LOW",
+        "final_level": "HIGH",
+        "raised_by_rules": true,
+        "rules_fired": [
+          "R-ENERGY-CHEMICAL",
+          "R-CTRL-NEGATED"
+        ]
+      },
+      {
+        "report_id": "SR-0167",
+        "case_type": "standard",
+        "model_level": "HIGH",
+        "final_level": "HIGH",
+        "raised_by_rules": false,
+        "rules_fired": [
+          "R-ENERGY-PRESSURE"
+        ]
+      },
+      {
+        "report_id": "SR-0173",
+        "case_type": "standard",
+        "model_level": "MEDIUM",
+        "final_level": "HIGH",
+        "raised_by_rules": true,
+        "rules_fired": [
+          "R-ENERGY-TOXIC",
+          "R-CTRL-NO-GAS-TEST"
+        ]
+      },
+      {
+        "report_id": "SR-0187",
+        "case_type": "standard",
+        "model_level": "MEDIUM",
+        "final_level": "HIGH",
+        "raised_by_rules": true,
+        "rules_fired": [
+          "R-ENERGY-ELECTRICAL",
+          "R-CTRL-NO-EXCLUSION"
+        ]
+      },
+      {
+        "report_id": "SR-0200",
+        "case_type": "standard",
+        "model_level": "MEDIUM",
+        "final_level": "MEDIUM",
+        "raised_by_rules": false,
+        "rules_fired": [
+          "R-CTRL-NEGATED"
+        ]
+      }
+    ]
+  },
+  "time_per_report_ms": 14.433,
+  "note": "Synthetic data. Thresholds chosen on training data only and committed before the first run."
+}

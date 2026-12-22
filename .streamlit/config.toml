@@ -1,0 +1,41 @@
+# Streamlit settings for the SIF-Drishti demo.
+# This file is read automatically when the app starts from the project folder.
+
+[client]
+# We draw the sidebar links ourselves (st.page_link on each page), so that the first page can be
+# called "Analyse a report" instead of "streamlit app". Streamlit names its automatic sidebar
+# entries after the FILE names, and we did not want to rename anyone's file.
+showSidebarNavigation = false
+
+# Hides the "Deploy" button and trims the hamburger menu, so nothing distracting appears on
+# screen during judging. "minimal" still leaves Rerun and Settings available if we need them.
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false
+
+# ---- Colours and fonts: LIGHT theme, built for a bright room or a washed-out projector ----
+# The same colours are written in app/ui.py (for the cards we draw ourselves). Change both together.
+[theme]
+base = "light"
+primaryColor = "#C2410C"              # deep safety orange: buttons and active states only, never body text
+backgroundColor = "#FAF7F2"           # warm off-white page
+secondaryBackgroundColor = "#F1ECE4"  # input boxes, table headers
+textColor = "#1E293B"                 # dark slate, 13.7:1 contrast on the page background
+linkColor = "#C2410C"
+borderColor = "#E7E1D8"
+baseRadius = "0.75rem"                # rounded corners on cards, buttons and inputs
+font = "sans-serif"                   # the laptop's own font: no internet needed on demo day
+headingFont = "sans-serif"
+# The four risk colours, so Streamlit's own red/green/blue match our badges.
+redColor = "#B91C1C"                  # HIGH
+greenColor = "#15803D"                # LOW
+blueColor = "#1D4ED8"                 # REVIEW REQUIRED
+# Charts: HIGH red first, then slate for totals.
+chartCategoricalColors = ["#B91C1C", "#334155", "#9CA3AF", "#1D4ED8", "#15803D"]
+
+[theme.sidebar]
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#FDF1EA"  # the pale orange behind the active page link
+
+# There is no dark theme any more: the cards in app/ui.py are drawn white on purpose.
